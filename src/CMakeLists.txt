@@ -1,0 +1,17 @@
+set(BMPLIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/bmp")
+file(GLOB BMPLIB_SOURCES "${BMPLIB_DIR}/*.c")
+add_library(bmp SHARED ${BMPLIB_SOURCES})
+target_include_directories(bmp PUBLIC "${BMPLIB_DIR}")
+target_compile_options(bmp PRIVATE -Wall -Wextra -pedantic -Werror)
+
+set(COMPARER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/comparer")
+file(GLOB COMPARER_SOURCES "${COMPARER_DIR}/*.c")
+add_executable(comparer ${COMPARER_SOURCES})
+target_link_libraries(comparer PRIVATE bmp)
+target_compile_options(comparer PRIVATE -Wall -Wextra -pedantic -Werror)
+
+set(CONVERTER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/converter")
+file(GLOB CONVERTER_SOURCES "${CONVERTER_DIR}/*.c")
+add_executable(converter ${CONVERTER_SOURCES})
+target_link_libraries(converter PRIVATE bmp)
+target_compile_options(converter PRIVATE -Wall -Wextra -pedantic -Werror)
